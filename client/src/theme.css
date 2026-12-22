@@ -1,0 +1,150 @@
+/* Web-font slot: uncomment the line below and put your font there. A web-font
+   @import must come before the Tailwind import — an @import placed after any
+   other rule is a build error, and it is reported against a line number in the
+   expanded Tailwind output, far past the end of this file, so the message
+   cannot point you at the mistake. */
+/* @import url('https://fonts.googleapis.com/css2?family=Your+Font:wght@400..700&display=swap'); */
+@import "tailwindcss";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+/* One moonlit theme, taken from the castle-under-the-crescent-moon scene
+   the whole game is painted from: deep indigo night, parchment text,
+   torchlight gold. The art is a night scene in both system modes, so the
+   panels stay night-colored too. */
+:root {
+  color-scheme: dark;
+  --bg: #14122e;
+  --surface: #262048;
+  --surface2: #332b5e;
+  --text: #f3e7c8;
+  --dim: #b8abd8;
+  --border: #4d4180;
+  --accent: #f2a541;
+  --on-accent: #2b1a05;
+  --radius: 14px;
+  --stone: #1c1840;
+  --stone2: #171334;
+  --ink: #0d0b22;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}
+
+/* ---- Backpack Crawls ---- */
+.font-display { font-family: Palatino, "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+
+/* The painted scene itself: the castle under the crescent moon, deepened
+   toward indigo so panels and text can sit on it. */
+.stone-wall {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to bottom, rgba(13,11,34,.35), rgba(13,11,34,.72) 55%, rgba(13,11,34,.88)),
+    var(--scene-bg);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+/* Battles and portraits stand in the painting: castle, bridge, riverbank. */
+.arena-floor {
+  background-color: #1c1840;
+  background-image:
+    linear-gradient(to bottom, rgba(13,11,34,.42), transparent 26%, transparent 62%, rgba(13,11,34,.78)),
+    var(--scene-arena);
+  background-size: cover;
+  background-position: center 32%;
+  background-repeat: no-repeat;
+}
+/* The full example scene, for the main menu. */
+.scene-hero {
+  background-color: #1c1840;
+  background-image:
+    linear-gradient(to bottom, rgba(13,11,34,.55), rgba(13,11,34,.08) 38%, rgba(13,11,34,.05) 62%, rgba(13,11,34,.72)),
+    var(--scene-hero);
+  background-size: cover;
+  background-position: center 30%;
+  background-repeat: no-repeat;
+}
+
+/* The backpack: leather body, stitched cells. */
+.leather {
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 0%, #a8743d, #7d4c26 52%, #54300f);
+  box-shadow: inset 0 2px 0 rgba(255,220,170,.35), inset 0 -6px 14px rgba(0,0,0,.35), 0 10px 24px rgba(0,0,0,.35);
+}
+.pack-cell {
+  background: rgba(46,26,12,.42);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.45);
+  border: 1.5px dashed rgba(240,205,150,.4);
+  border-radius: 7px;
+}
+.pack-cell.drop-ok { background: rgba(122,199,79,.45); border-color: #c6f29a; }
+.pack-cell.drop-bad { background: rgba(224,82,96,.45); border-color: #ffb3ba; }
+.stitch { border: 1.5px dashed rgba(240,205,150,.55); }
+
+.item-tile {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.4));
+}
+.item-tile:active { cursor: grabbing; }
+
+@keyframes bc-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes bc-lunge { 0% { transform: translateX(0); } 35% { transform: translateX(26px); } 100% { transform: translateX(0); } }
+@keyframes bc-lunge-l { 0% { transform: translateX(0); } 35% { transform: translateX(-26px); } 100% { transform: translateX(0); } }
+@keyframes bc-hit { 0% { filter: brightness(2.4) saturate(.2); transform: translateX(4px); } 100% { filter: none; transform: none; } }
+@keyframes bc-float { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-46px) scale(1.12); } }
+@keyframes bc-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes bc-flicker { 0%,100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(1.14) scaleX(.94); opacity: .88; } }
+@keyframes bc-sheet { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.anim-bob { animation: bc-bob 2.2s ease-in-out infinite; }
+.anim-lunge { animation: bc-lunge .38s ease-out; }
+.anim-lunge-l { animation: bc-lunge-l .38s ease-out; }
+.anim-hit { animation: bc-hit .3s ease-out; }
+.anim-float { animation: bc-float .95s ease-out forwards; }
+.anim-pop { animation: bc-pop .35s cubic-bezier(.2,1.6,.4,1); }
+.anim-flicker { animation: bc-flicker .7s ease-in-out infinite; transform-origin: bottom center; }
+.anim-sheet { animation: bc-sheet .22s ease-out; }
+
+.reduce-motion .anim-bob, .reduce-motion .anim-lunge, .reduce-motion .anim-lunge-l,
+.reduce-motion .anim-hit, .reduce-motion .anim-pop, .reduce-motion .anim-flicker,
+.reduce-motion .anim-sheet { animation: none; }
+.reduce-motion .anim-float { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-bob, .anim-lunge, .anim-lunge-l, .anim-hit, .anim-pop, .anim-flicker, .anim-sheet { animation: none; }
+  .anim-float { animation-duration: .01s; }
+}
+
+body { background: var(--bg); }
